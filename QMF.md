@@ -45,7 +45,7 @@ ps:公式推导只是按照自己的理解进行简化版的推导，也许并�
 | $\gamma=W^{-n}$ | 该等比和的公比 |
 | $T(z)$ | 失真函数（distortion） |
 | $A_{\ell}(z)$ | 第 $\ell$ 路混叠函数（aliasing）；$M=2$ 时只写 $A_1(z)$ |
-| $c$ | PR 增益，$T(z)=c\,z^{-n_d}$ |
+| $c$ | PR 增益，$T(z)=c\\,z^{-n_d}$ |
 | $n_d$ | PR 纯时延（样点数） |
 | $a$、$a^{(i)}$ | 一阶全通系数；第 $i$ 条全通链的级联系数 |
 | $G(z)$、$G_i(z)$ | 一阶 / 第 $i$ 条**全通**（QMF）；**不是**混叠 $A_{\ell}$ |
@@ -65,13 +65,13 @@ ps:公式推导只是按照自己的理解进行简化版的推导，也许并�
 一次子带分析综合过程可以写成：输入 → 分析滤波 → 降采 $M$ →（子带处理）→ 上采 $M$ → 综合滤波 → 输出。输入是全频信号 $x(n)$，分析滤波器组由 $M$ 只滤波器并联构成，同一输入同时进入每一路，
 
 $$
-u_b(n)=\sum_{k} h_b(k)\,x(n-k),\qquad b=0,\ldots,M-1.
+u_b(n)=\sum_{k} h_b(k)\\,x(n-k),\qquad b=0,\ldots,M-1.
 $$
 
 转换到 $z$ 域
 
 $$
-U_b(z)=H_b(z)\,X(z).
+U_b(z)=H_b(z)\\,X(z).
 $$
 
 $H_b$ 的通带决定第 $b$ 路主要留下哪一段子带频谱。此时 $u_b$ 采样率不变。做 $M$ 点下采：
@@ -108,19 +108,19 @@ $$
 $$
 \iota(n)=
 \begin{cases}
-1, & n=Mm,\\
+1, & n=Mm,\\\\
 0, & \text{其余 } n.
 \end{cases}
 $$
 
-被保留的序列是 $u_b(n)\,\iota(n)$。抽取目标点后下采去除置 0 点，只在 $n=Mm$ 上求和：
+被保留的序列是 $u_b(n)\\,\iota(n)$。抽取目标点后下采去除置 0 点，只在 $n=Mm$ 上求和：
 
 $$
 \begin{aligned}
 Y_b(z)
-&=\sum_{m}u_b(Mm)\,z^{-m}
-=\sum_{n}u_b(n)\,\iota(n)\,(z^{1/M})^{-n}\\
-&=\frac{1}{M}\sum_{\ell=0}^{M-1}\sum_{n}u_b(n)\,(z^{1/M}W^{\ell})^{-n}
+&=\sum_{m}u_b(Mm)\\,z^{-m}
+=\sum_{n}u_b(n)\\,\iota(n)\\,(z^{1/M})^{-n}\\\\
+&=\frac{1}{M}\sum_{\ell=0}^{M-1}\sum_{n}u_b(n)\\,(z^{1/M}W^{\ell})^{-n}
 =\frac{1}{M}\sum_{\ell=0}^{M-1}U_b\big(z^{1/M}W^{\ell}\big).
 \end{aligned}
 $$
@@ -130,7 +130,7 @@ $$
 $$
 Y_b(z)
 =\frac{1}{M}\sum_{\ell=0}^{M-1}
-H_b\big(z^{1/M}W^{\ell}\big)\,
+H_b\big(z^{1/M}W^{\ell}\big)\\,
 X\big(z^{1/M}W^{\ell}\big).
 $$
 
@@ -155,7 +155,7 @@ $$
 \tilde S_b(z)
 &=Y_b(z^M)
 =\frac{1}{M}\sum_{\ell=0}^{M-1}
-H_b(z W^{\ell})\,X(z W^{\ell}).
+H_b(z W^{\ell})\\,X(z W^{\ell}).
 \end{aligned}
 $$
 
@@ -165,7 +165,7 @@ $$
 
 $$
 \begin{aligned}
-\hat u_b(n)&=\sum_{k} f_b(k)\,\tilde s_b(n-k),\\
+\hat u_b(n)&=\sum_{k} f_b(k)\\,\tilde s_b(n-k),\\\\
 \hat x(n)&=\sum_{b=0}^{M-1}\hat u_b(n).
 \end{aligned}
 $$
@@ -173,7 +173,7 @@ $$
 $z$ 域
 
 $$
-\hat X(z)=\sum_{b=0}^{M-1}F_b(z)\,\tilde S_b(z).
+\hat X(z)=\sum_{b=0}^{M-1}F_b(z)\\,\tilde S_b(z).
 $$
 
 代入 $\tilde S_b$，并交换求和次序
@@ -182,9 +182,9 @@ $$
 \begin{aligned}
 \hat X(z)
 &=\sum_{b=0}^{M-1}F_b(z)\cdot\frac{1}{M}\sum_{\ell=0}^{M-1}
-H_b(z W^{\ell})\,X(z W^{\ell})\\
+H_b(z W^{\ell})\\,X(z W^{\ell})\\\\
 &=\frac{1}{M}\sum_{\ell=0}^{M-1}X(z W^{\ell})
-\sum_{b=0}^{M-1}F_b(z)\,H_b(z W^{\ell}).
+\sum_{b=0}^{M-1}F_b(z)\\,H_b(z W^{\ell}).
 \end{aligned}
 $$
 
@@ -195,9 +195,9 @@ $$
 $$
 \begin{aligned}
 T(z)
-&=\frac{1}{M}\sum_{b=0}^{M-1}F_b(z)\,H_b(z),\\[4pt]
+&=\frac{1}{M}\sum_{b=0}^{M-1}F_b(z)\\,H_b(z),\\\\[4pt]
 A_{\ell}(z)
-&=\frac{1}{M}\sum_{b=0}^{M-1}F_b(z)\,H_b(z W^{\ell}),
+&=\frac{1}{M}\sum_{b=0}^{M-1}F_b(z)\\,H_b(z W^{\ell}),
 \qquad \ell=1,\ldots,M-1.
 \end{aligned}
 $$
@@ -205,10 +205,10 @@ $$
 则
 
 $$
-\hat X(z)=T(z)\,X(z)+\sum_{\ell=1}^{M-1}A_{\ell}(z)\,X(z W^{\ell}).
+\hat X(z)=T(z)\\,X(z)+\sum_{\ell=1}^{M-1}A_{\ell}(z)\\,X(z W^{\ell}).
 $$
 
-- $T(z)$：**失真函数**（distortion）。它乘在未平移的 $X(z)$ 上。若 $T(z)=c\,z^{-n_d}$（$c\neq 0$），则输出只是输入的增益与延迟，称为**准确重建 / 完美重构（PR）**。若只要求 $|T(e^{j\omega})|$ 近似常数，是**近似幅度重建**；相位仍可能非线性。但是在语音领域如果不追求完美的听觉重构，相位的要求没有那么高，重要的还是幅值的平坦度。
+- $T(z)$：**失真函数**（distortion）。它乘在未平移的 $X(z)$ 上。若 $T(z)=c\\,z^{-n_d}$（$c\neq 0$），则输出只是输入的增益与延迟，称为**准确重建 / 完美重构（PR）**。若只要求 $|T(e^{j\omega})|$ 近似常数，是**近似幅度重建**；相位仍可能非线性。但是在语音领域如果不追求完美的听觉重构，相位的要求没有那么高，重要的还是幅值的平坦度。
 - $A_{\ell}(z)$：这里就是**第 $\ell$ 路混叠函数**（aliasing），是上下采产生的混叠效应的公式体现。转到频域，$X(zW^{\ell})$ 是频谱平移了 $\ell\cdot f_s/M$ 的副本；系数不为 0 时，混叠的能量会漏回输出。注意这里的混叠项数量和带数关联，但是每一项在连续域上有无穷平移条目。
 
 要混叠消失，最严格的条件须
@@ -217,7 +217,7 @@ $$
 A_{\ell}(z)=0,\qquad \ell=1,\ldots,M-1
 $$
 
-混叠消掉之后 $\hat X(z)=T(z)X(z)$；再令 $T(z)=c\,z^{-n_d}$ 即 PR。但实际上几乎不可能做到每一项都为 0，所以在很多构造技巧中会尝试让加和尽可能的趋近于 0，也就是各项尽可能通过相位互相抵消。
+混叠消掉之后 $\hat X(z)=T(z)X(z)$；再令 $T(z)=c\\,z^{-n_d}$ 即 PR。但实际上几乎不可能做到每一项都为 0，所以在很多构造技巧中会尝试让加和尽可能的趋近于 0，也就是各项尽可能通过相位互相抵消。
 
 <a id="qmf"></a>
 ### 1.2 QMF 推导与 WebRTC 两带实现
@@ -227,21 +227,21 @@ $$
 $$
 \begin{aligned}
 T(z)
-&=\frac{1}{2}\Big(F_0(z)\,H_0(z)+F_1(z)\,H_1(z)\Big),\\[4pt]
+&=\frac{1}{2}\Big(F_0(z)\\,H_0(z)+F_1(z)\\,H_1(z)\Big),\\\\[4pt]
 A_1(z)
-&=\frac{1}{2}\Big(F_0(z)\,H_0(-z)+F_1(z)\,H_1(-z)\Big),\\[4pt]
+&=\frac{1}{2}\Big(F_0(z)\\,H_0(-z)+F_1(z)\\,H_1(-z)\Big),\\\\[4pt]
 \hat X(z)
-&=T(z)\,X(z)+A_1(z)\,X(-z).
+&=T(z)\\,X(z)+A_1(z)\\,X(-z).
 \end{aligned}
 $$
 
 混叠抵消要求 $A_1(z)=0$，即
 
 $$
-F_0(z)\,H_0(-z)+F_1(z)\,H_1(-z)=0.
+F_0(z)\\,H_0(-z)+F_1(z)\\,H_1(-z)=0.
 $$
 
-完美重构还要求 $T(z)=c\,z^{-n_d}$（$c\neq 0$）；在频域即 $T(e^{j\omega})=c\,e^{-j\omega n_d}$，幅度为常数且相位对 $\omega$ 线性（线性相位）。仅 $|T|$ 平坦是近似幅度重建，相位仍可能非线性。
+完美重构还要求 $T(z)=c\\,z^{-n_d}$（$c\neq 0$）；在频域即 $T(e^{j\omega})=c\\,e^{-j\omega n_d}$，幅度为常数且相位对 $\omega$ 线性（线性相位）。仅 $|T|$ 平坦是近似幅度重建，相位仍可能非线性。
 
 基于此我们可以得到一组经典的完美重构解，即 QMF 滤波器组
 
@@ -260,7 +260,7 @@ $$
 移项得
 
 $$
-y(n)+a\,y(n-1)=a\,x(n)+x(n-1).
+y(n)+a\\,y(n-1)=a\\,x(n)+x(n-1).
 $$
 
 零状态下 $z$ 变换：
@@ -268,7 +268,7 @@ $$
 $$
 Y(z)\big(1+a z^{-1}\big)=X(z)\big(a+z^{-1}\big)
 \quad\Rightarrow\quad
-G(z)=\frac{a+z^{-1}}{1+a\,z^{-1}}.
+G(z)=\frac{a+z^{-1}}{1+a\\,z^{-1}}.
 $$
 
 单位圆上 $|a+e^{-j\omega}|^2=|1+a e^{-j\omega}|^2=1+2a\cos\omega+a^2$，故 $|G(e^{j\omega})|=1$；又 $G(1)=1$。只改相位、不改幅度，并且只需要 1 个系数即可表达滤波器本身。
@@ -277,10 +277,10 @@ $$
 
 $$
 \begin{aligned}
-\Pi(z)&=G_1(z^2),\\
-Q(z)&=z^{-1}G_2(z^2),\\
+\Pi(z)&=G_1(z^2),\\\\
+Q(z)&=z^{-1}G_2(z^2),\\\\
 H_0(z)&=\frac{1}{2}\big(\Pi(z)+Q(z)\big)
-=\frac{1}{2}\Big(G_1(z^2)+z^{-1}G_2(z^2)\Big),\\
+=\frac{1}{2}\Big(G_1(z^2)+z^{-1}G_2(z^2)\Big),\\\\
 H_1(z)&=\frac{1}{2}\big(\Pi(z)-Q(z)\big)
 =\frac{1}{2}\Big(G_1(z^2)-z^{-1}G_2(z^2)\Big).
 \end{aligned}
@@ -318,14 +318,14 @@ $$
 
 $$
 \begin{aligned}
-H_0(z)\,X(z)
+H_0(z)\\,X(z)
 &=\frac{1}{2}\Big(G_1(z^2)+z^{-1}G_2(z^2)\Big)
-\Big(E(z^2)+z^{-1}O(z^2)\Big)\\
+\Big(E(z^2)+z^{-1}O(z^2)\Big)\\\\
 &=\frac{1}{2}\Big[
-G_1(z^2)\,E(z^2)
-+z^{-1}G_1(z^2)\,O(z^2)
-+z^{-1}G_2(z^2)\,E(z^2)
-+z^{-2}G_2(z^2)\,O(z^2)
+G_1(z^2)\\,E(z^2)
++z^{-1}G_1(z^2)\\,O(z^2)
++z^{-1}G_2(z^2)\\,E(z^2)
++z^{-2}G_2(z^2)\\,O(z^2)
 \Big].
 \end{aligned}
 $$
@@ -334,27 +334,27 @@ $$
 
 - 偶数时刻（无单独 $z^{-1}$）：
   $\displaystyle
-  \frac{1}{2}\Big(G_1(z^2)\,E(z^2)+z^{-2}G_2(z^2)\,O(z^2)\Big)$。
+  \frac{1}{2}\Big(G_1(z^2)\\,E(z^2)+z^{-2}G_2(z^2)\\,O(z^2)\Big)$。
 - 奇数时刻（恰好一个 $z^{-1}$）：
   $\displaystyle
-  \frac{z^{-1}}{2}\Big(G_1(z^2)\,O(z^2)+G_2(z^2)\,E(z^2)\Big)$。
+  \frac{z^{-1}}{2}\Big(G_1(z^2)\\,O(z^2)+G_2(z^2)\\,E(z^2)\Big)$。
 
 然后进行下采，取分析输出的奇数时刻 $n=2m+1$，得到
 
 $$
-Y_0(z)=\frac{1}{2}\big(G_1(z)\,O(z)+G_2(z)\,E(z)\big).
+Y_0(z)=\frac{1}{2}\big(G_1(z)\\,O(z)+G_2(z)\\,E(z)\big).
 $$
 
 WebRTC 实现上先算 $V_1=G_1 O$、$V_2=G_2 E$，再 $Y_0=\frac12(V_1+V_2)$。对前面已定义的 $H_1$ 同样展开 $H_1 X$ 进行滤波，奇数时刻系数为
 
 $$
-\frac{z^{-1}}{2}\Big(G_1(z^2)\,O(z^2)-G_2(z^2)\,E(z^2)\Big),
+\frac{z^{-1}}{2}\Big(G_1(z^2)\\,O(z^2)-G_2(z^2)\\,E(z^2)\Big),
 $$
 
 下采后得到
 
 $$
-Y_1(z)=\frac{1}{2}\big(G_1(z)\,O(z)-G_2(z)\,E(z)\big)
+Y_1(z)=\frac{1}{2}\big(G_1(z)\\,O(z)-G_2(z)\\,E(z)\big)
 =\frac{1}{2}(V_1-V_2).
 $$
 
@@ -362,7 +362,7 @@ $$
 
 $$
 \begin{aligned}
-F_0(z)&=G_1(z^2)+z^{-1}G_2(z^2),\\[4pt]
+F_0(z)&=G_1(z^2)+z^{-1}G_2(z^2),\\\\[4pt]
 F_1(z)&=-G_1(z^2)+z^{-1}G_2(z^2).
 \end{aligned}
 $$
@@ -370,7 +370,7 @@ $$
 不对子带做信号处理，令 $S_b=Y_b$。上采后两路为 $Y_0(z^2)$、$Y_1(z^2)$，综合输出
 
 $$
-\hat X(z)=F_0(z)\,Y_0(z^2)+F_1(z)\,Y_1(z^2).
+\hat X(z)=F_0(z)\\,Y_0(z^2)+F_1(z)\\,Y_1(z^2).
 $$
 
 把 $F_0$、$F_1$ 代进去并按 $G_1(z^2)$、$z^{-1}G_2(z^2)$ 归项：
@@ -387,27 +387,27 @@ $$
 
 $$
 \begin{aligned}
-\sigma_+(z)&=Y_0(z)+Y_1(z)=V_1(z)=G_1(z)\,O(z),\\
-\sigma_-(z)&=Y_0(z)-Y_1(z)=V_2(z)=G_2(z)\,E(z).
+\sigma_+(z)&=Y_0(z)+Y_1(z)=V_1(z)=G_1(z)\\,O(z),\\\\
+\sigma_-(z)&=Y_0(z)-Y_1(z)=V_2(z)=G_2(z)\\,E(z).
 \end{aligned}
 $$
 
 于是
 
 $$
-\hat X(z)=G_1(z^2)\,\sigma_-(z^2)+z^{-1}G_2(z^2)\,\sigma_+(z^2).
+\hat X(z)=G_1(z^2)\\,\sigma_-(z^2)+z^{-1}G_2(z^2)\\,\sigma_+(z^2).
 $$
 
 第一项只含 $z$ 的偶次幂，对应偶数时刻；第二项带单个 $z^{-1}$，对应奇数时刻。因此实现上：先对低/高带做和差得到 $\sigma_+$、$\sigma_-$，再**交换**两条全通链——$\sigma_+$ 过 $G_2$ 写回奇数点，$\sigma_-$ 过 $G_1$ 写回偶数点——与上式一致。这就是 WebRTC 所采用的和差算法，本质上其实是基于特殊的滤波器特性进行二分频 QMF 简化。
 
-至此分析 / 综合滤波器组 $\{H_0,H_1,F_0,F_1\}$ 已定。二分频的失真与混叠分别为
+至此分析 / 综合滤波器组 $\\{H_0,H_1,F_0,F_1\\}$ 已定。二分频的失真与混叠分别为
 
 $$
 \begin{aligned}
 T(z)
-&=\frac{1}{2}\Big(F_0(z)\,H_0(z)+F_1(z)\,H_1(z)\Big),\\[4pt]
+&=\frac{1}{2}\Big(F_0(z)\\,H_0(z)+F_1(z)\\,H_1(z)\Big),\\\\[4pt]
 A_1(z)
-&=\frac{1}{2}\Big(F_0(z)\,H_0(-z)+F_1(z)\,H_1(-z)\Big).
+&=\frac{1}{2}\Big(F_0(z)\\,H_0(-z)+F_1(z)\\,H_1(-z)\Big).
 \end{aligned}
 $$
 
@@ -437,13 +437,13 @@ $$
 $$
 \begin{aligned}
 a^{(1)} &= (0.0979309082,\ 0.5643005371,\ 0.8737335205)
-&&\text{（支路 $G_1$）},\\
+&&\text{（支路 $G_1$）},\\\\
 a^{(2)} &= (0.3255157471,\ 0.7486267090,\ 0.9614562988)
 &&\text{（支路 $G_2$）}.
 \end{aligned}
 $$
 
-用这组系数在 $f_s=32\,\mathrm{kHz}$ 上画 $|H_b|$、$|F_b|$、$|T|$、$|A_1|$：8 kHz 处分界约 $-3.01\,\mathrm{dB}$；通带内 $|F_b|=2|H_b|$；直流 $H_0\approx 1$、$H_1\approx 0$；奈奎斯特相反；$|T|$ 贴 0 dB，$|A_1|$ 约 $10^{-13}$。
+用这组系数在 $f_s=32\\,\mathrm{kHz}$ 上画 $|H_b|$、$|F_b|$、$|T|$、$|A_1|$：8 kHz 处分界约 $-3.01\\,\mathrm{dB}$；通带内 $|F_b|=2|H_b|$；直流 $H_0\approx 1$、$H_1\approx 0$；奈奎斯特相反；$|T|$ 贴 0 dB，$|A_1|$ 约 $10^{-13}$。
 
 ![分析滤波器与综合滤波器](images/qmf_fig_filters.png)
 
@@ -458,7 +458,7 @@ $$
 
 $$
 \begin{aligned}
-a^{(1)} &= \tfrac12 &&\text{（支路 $G_1$，奇数点）},\\
+a^{(1)} &= \tfrac12 &&\text{（支路 $G_1$，奇数点）},\\\\
 a^{(2)} &= \tfrac14 &&\text{（支路 $G_2$，偶数点）}.
 \end{aligned}
 $$
@@ -466,7 +466,7 @@ $$
 状态全 0。输入 4 点
 
 $$
-x(n): 1,\;1,\;1,\;1 \qquad n=0,1,2,3.
+x(n): 1,\\;1,\\;1,\\;1 \qquad n=0,1,2,3.
 $$
 
 递推 $y(n)=x(n-1)+a\big(x(n)-y(n-1)\big)$，缺的历史当 0。
@@ -475,17 +475,17 @@ $$
 
 $$
 \begin{aligned}
-f_1(0)&=0+\tfrac12(1-0)=\tfrac12,\\
-f_1(1)&=1+\tfrac12\big(1-\tfrac12\big)=\tfrac54,\\[4pt]
-f_2(0)&=\tfrac14,\\
+f_1(0)&=0+\tfrac12(1-0)=\tfrac12,\\\\
+f_1(1)&=1+\tfrac12\big(1-\tfrac12\big)=\tfrac54,\\\\[4pt]
+f_2(0)&=\tfrac14,\\\\
 f_2(1)&=1+\tfrac14\big(1-\tfrac14\big)=\tfrac{19}{16}.
 \end{aligned}
 $$
 
 $$
 \begin{aligned}
-\mathrm{low}&=\tfrac12(f_1+f_2)=\big(\tfrac38,\;\tfrac{39}{32}\big),\\
-\mathrm{high}&=\tfrac12(f_1-f_2)=\big(\tfrac18,\;\tfrac{1}{32}\big).
+\mathrm{low}&=\tfrac12(f_1+f_2)=\big(\tfrac38,\\;\tfrac{39}{32}\big),\\\\
+\mathrm{high}&=\tfrac12(f_1-f_2)=\big(\tfrac18,\\;\tfrac{1}{32}\big).
 \end{aligned}
 $$
 
@@ -493,18 +493,18 @@ $$
 
 $$
 \begin{aligned}
-\mathrm{low}+\mathrm{high}&=f_1=\big(\tfrac12,\;\tfrac54\big)
-&&\text{进 $G_2$，写奇数点},\\
-\mathrm{low}-\mathrm{high}&=f_2=\big(\tfrac14,\;\tfrac{19}{16}\big)
+\mathrm{low}+\mathrm{high}&=f_1=\big(\tfrac12,\\;\tfrac54\big)
+&&\text{进 $G_2$，写奇数点},\\\\
+\mathrm{low}-\mathrm{high}&=f_2=\big(\tfrac14,\\;\tfrac{19}{16}\big)
 &&\text{进 $G_1$，写偶数点}.
 \end{aligned}
 $$
 
 $$
 \begin{aligned}
-\hat x(0)&=\tfrac12\cdot\tfrac14=\tfrac18,\\
-\hat x(1)&=\tfrac14\cdot\tfrac12=\tfrac18,\\
-\hat x(2)&=\tfrac14+\tfrac12\big(\tfrac{19}{16}-\tfrac18\big)=\tfrac{25}{32},\\
+\hat x(0)&=\tfrac12\cdot\tfrac14=\tfrac18,\\\\
+\hat x(1)&=\tfrac14\cdot\tfrac12=\tfrac18,\\\\
+\hat x(2)&=\tfrac14+\tfrac12\big(\tfrac{19}{16}-\tfrac18\big)=\tfrac{25}{32},\\\\
 \hat x(3)&=\tfrac12+\tfrac14\big(\tfrac54-\tfrac18\big)=\tfrac{25}{32}.
 \end{aligned}
 $$
@@ -512,7 +512,7 @@ $$
 所以
 
 $$
-\hat x(n):\ \tfrac18,\;\tfrac18,\;\tfrac{25}{32},\;\tfrac{25}{32}.
+\hat x(n):\ \tfrac18,\\;\tfrac18,\\;\tfrac{25}{32},\\;\tfrac{25}{32}.
 $$
 
 这 4 点是 $T(z)=z^{-1}G_1(z^2)G_2(z^2)$ 刚启动时的输出，全通记忆还在建立。
@@ -531,8 +531,8 @@ $$
 
 $$
 \begin{aligned}
-\mathrm{low\_band}&=\tfrac12(f_1+f_2),\\
-\mathrm{high\_band}&=\tfrac12(f_1-f_2).
+\mathrm{low\\_band}&=\tfrac12(f_1+f_2),\\\\
+\mathrm{high\\_band}&=\tfrac12(f_1-f_2).
 \end{aligned}
 $$
 
@@ -555,12 +555,12 @@ $$
 <a id="simulation-design"></a>
 ### 3.2 仿真设计
 
-采样率 $f_s=32\,\mathrm{kHz}$，时长 $1\,\mathrm{s}$，幅度 $0.8$。频率从 $100\,\mathrm{Hz}$ 线性升到 $15.5\,\mathrm{kHz}$。`sim/qmf/qmf_chirp.cc` 按 10 ms（320 点）分帧调用 `WebRtcSpl_AnalysisQMF`，子带原样送回，再 `WebRtcSpl_SynthesisQMF`。分析、综合各自的 6 点状态跨帧保留。STFT 由 `sim/qmf/plot_chirp_stft.py` 画出。
+采样率 $f_s=32\\,\mathrm{kHz}$，时长 $1\\,\mathrm{s}$，幅度 $0.8$。频率从 $100\\,\mathrm{Hz}$ 线性升到 $15.5\\,\mathrm{kHz}$。`sim/qmf/qmf_chirp.cc` 按 10 ms（320 点）分帧调用 `WebRtcSpl_AnalysisQMF`，子带原样送回，再 `WebRtcSpl_SynthesisQMF`。分析、综合各自的 6 点状态跨帧保留。STFT 由 `sim/qmf/plot_chirp_stft.py` 画出。
 
 <a id="simulation-results"></a>
 ### 3.3 仿真结果
 
-输入和空跑输出的 STFT，色标 $[-80,0]\,\mathrm{dB}$。输出的扫频脊跟着输入走，8 kHz 分界附近没有另起一条混叠脊。$|T|$ 贴 0 dB，这条脊的强弱和输入一致。
+输入和空跑输出的 STFT，色标 $[-80,0]\\,\mathrm{dB}$。输出的扫频脊跟着输入走，8 kHz 分界附近没有另起一条混叠脊。$|T|$ 贴 0 dB，这条脊的强弱和输入一致。
 
 ![线性扫频输入 / 输出 STFT](images/qmf_fig_chirp_stft.png)
 

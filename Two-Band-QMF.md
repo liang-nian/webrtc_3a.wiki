@@ -45,7 +45,7 @@ The derivations below follow my own simplified reading. They may not be fully ri
 | $\gamma=W^{-n}$ | the common ratio of that geometric sum |
 | $T(z)$ | the distortion function |
 | $A_{\ell}(z)$ | the aliasing function of order $\ell$; for $M=2$ only $A_1(z)$ is written |
-| $c$ | the PR gain, $T(z)=c\,z^{-n_d}$ |
+| $c$ | the PR gain, $T(z)=c\\,z^{-n_d}$ |
 | $n_d$ | the pure PR delay, in samples |
 | $a$, $a^{(i)}$ | a first-order allpass coefficient; the cascade coefficients of allpass chain $i$ |
 | $G(z)$, $G_i(z)$ | the first-order allpass, or allpass chain $i$ (the QMF allpass); **not** the alias term $A_{\ell}$ |
@@ -65,13 +65,13 @@ The derivations below follow my own simplified reading. They may not be fully ri
 One analysis/synthesis pass can be written: input → analysis filtering → downsample by $M$ → (subband processing) → upsample by $M$ → synthesis filtering → output. The input is the full-band signal $x(n)$. The analysis bank is $M$ filters in parallel, and the same input enters every branch,
 
 $$
-u_b(n)=\sum_{k} h_b(k)\,x(n-k),\qquad b=0,\ldots,M-1.
+u_b(n)=\sum_{k} h_b(k)\\,x(n-k),\qquad b=0,\ldots,M-1.
 $$
 
 In the $z$ domain
 
 $$
-U_b(z)=H_b(z)\,X(z).
+U_b(z)=H_b(z)\\,X(z).
 $$
 
 The passband of $H_b$ decides which slice of the spectrum band $b$ mostly keeps. At this point the sample rate of $u_b$ has not changed. Downsample by $M$:
@@ -108,19 +108,19 @@ So this is in fact the decimation function
 $$
 \iota(n)=
 \begin{cases}
-1, & n=Mm,\\
+1, & n=Mm,\\\\
 0, & \text{every other } n.
 \end{cases}
 $$
 
-The sequence that is kept is $u_b(n)\,\iota(n)$. After the kept samples are taken, downsampling throws away the zeros and the sum runs only on $n=Mm$:
+The sequence that is kept is $u_b(n)\\,\iota(n)$. After the kept samples are taken, downsampling throws away the zeros and the sum runs only on $n=Mm$:
 
 $$
 \begin{aligned}
 Y_b(z)
-&=\sum_{m}u_b(Mm)\,z^{-m}
-=\sum_{n}u_b(n)\,\iota(n)\,(z^{1/M})^{-n}\\
-&=\frac{1}{M}\sum_{\ell=0}^{M-1}\sum_{n}u_b(n)\,(z^{1/M}W^{\ell})^{-n}
+&=\sum_{m}u_b(Mm)\\,z^{-m}
+=\sum_{n}u_b(n)\\,\iota(n)\\,(z^{1/M})^{-n}\\\\
+&=\frac{1}{M}\sum_{\ell=0}^{M-1}\sum_{n}u_b(n)\\,(z^{1/M}W^{\ell})^{-n}
 =\frac{1}{M}\sum_{\ell=0}^{M-1}U_b\big(z^{1/M}W^{\ell}\big).
 \end{aligned}
 $$
@@ -130,7 +130,7 @@ Substitute $U_b=H_b X$:
 $$
 Y_b(z)
 =\frac{1}{M}\sum_{\ell=0}^{M-1}
-H_b\big(z^{1/M}W^{\ell}\big)\,
+H_b\big(z^{1/M}W^{\ell}\big)\\,
 X\big(z^{1/M}W^{\ell}\big).
 $$
 
@@ -155,7 +155,7 @@ $$
 \tilde S_b(z)
 &=Y_b(z^M)
 =\frac{1}{M}\sum_{\ell=0}^{M-1}
-H_b(z W^{\ell})\,X(z W^{\ell}).
+H_b(z W^{\ell})\\,X(z W^{\ell}).
 \end{aligned}
 $$
 
@@ -165,7 +165,7 @@ After upsampling, each of the $M$ branches passes through one synthesis filter, 
 
 $$
 \begin{aligned}
-\hat u_b(n)&=\sum_{k} f_b(k)\,\tilde s_b(n-k),\\
+\hat u_b(n)&=\sum_{k} f_b(k)\\,\tilde s_b(n-k),\\\\
 \hat x(n)&=\sum_{b=0}^{M-1}\hat u_b(n).
 \end{aligned}
 $$
@@ -173,7 +173,7 @@ $$
 In the $z$ domain
 
 $$
-\hat X(z)=\sum_{b=0}^{M-1}F_b(z)\,\tilde S_b(z).
+\hat X(z)=\sum_{b=0}^{M-1}F_b(z)\\,\tilde S_b(z).
 $$
 
 Substitute $\tilde S_b$ and exchange the order of summation:
@@ -182,9 +182,9 @@ $$
 \begin{aligned}
 \hat X(z)
 &=\sum_{b=0}^{M-1}F_b(z)\cdot\frac{1}{M}\sum_{\ell=0}^{M-1}
-H_b(z W^{\ell})\,X(z W^{\ell})\\
+H_b(z W^{\ell})\\,X(z W^{\ell})\\\\
 &=\frac{1}{M}\sum_{\ell=0}^{M-1}X(z W^{\ell})
-\sum_{b=0}^{M-1}F_b(z)\,H_b(z W^{\ell}).
+\sum_{b=0}^{M-1}F_b(z)\\,H_b(z W^{\ell}).
 \end{aligned}
 $$
 
@@ -195,9 +195,9 @@ Separate $\ell=0$ from $\ell=1,\ldots,M-1$. Define
 $$
 \begin{aligned}
 T(z)
-&=\frac{1}{M}\sum_{b=0}^{M-1}F_b(z)\,H_b(z),\\[4pt]
+&=\frac{1}{M}\sum_{b=0}^{M-1}F_b(z)\\,H_b(z),\\\\[4pt]
 A_{\ell}(z)
-&=\frac{1}{M}\sum_{b=0}^{M-1}F_b(z)\,H_b(z W^{\ell}),
+&=\frac{1}{M}\sum_{b=0}^{M-1}F_b(z)\\,H_b(z W^{\ell}),
 \qquad \ell=1,\ldots,M-1.
 \end{aligned}
 $$
@@ -205,10 +205,10 @@ $$
 Then
 
 $$
-\hat X(z)=T(z)\,X(z)+\sum_{\ell=1}^{M-1}A_{\ell}(z)\,X(z W^{\ell}).
+\hat X(z)=T(z)\\,X(z)+\sum_{\ell=1}^{M-1}A_{\ell}(z)\\,X(z W^{\ell}).
 $$
 
-- $T(z)$ is the **distortion function**. It multiplies the unshifted $X(z)$. If $T(z)=c\,z^{-n_d}$ with $c\neq 0$, the output is only a gain and a delay on the input. That is **perfect reconstruction (PR)**. Requiring only that $|T(e^{j\omega})|$ be approximately constant is **approximate magnitude reconstruction**; the phase may still be nonlinear. In speech, if a perfect auditory reconstruction is not the goal, the phase requirement is not that strict. What matters is that the magnitude stay flat.
+- $T(z)$ is the **distortion function**. It multiplies the unshifted $X(z)$. If $T(z)=c\\,z^{-n_d}$ with $c\neq 0$, the output is only a gain and a delay on the input. That is **perfect reconstruction (PR)**. Requiring only that $|T(e^{j\omega})|$ be approximately constant is **approximate magnitude reconstruction**; the phase may still be nonlinear. In speech, if a perfect auditory reconstruction is not the goal, the phase requirement is not that strict. What matters is that the magnitude stay flat.
 - $A_{\ell}(z)$ is the **aliasing function of order $\ell$**, the formula for the aliasing that upsampling and downsampling produce. In frequency, $X(zW^{\ell})$ is a copy of the spectrum shifted by $\ell\cdot f_s/M$. When the coefficient is not zero, aliased energy leaks back into the output. The number of alias terms is tied to the number of bands, but each term, on the continuous line, has infinitely many shifts.
 
 For the aliasing to vanish, the strict condition is
@@ -217,7 +217,7 @@ $$
 A_{\ell}(z)=0,\qquad \ell=1,\ldots,M-1
 $$
 
-After the aliasing is gone, $\hat X(z)=T(z)X(z)$. Setting $T(z)=c\,z^{-n_d}$ is then PR. In practice it is almost impossible to make every term exactly zero, so many constructions try to drive the sum as close to zero as they can, which means the terms cancel one another through their phase.
+After the aliasing is gone, $\hat X(z)=T(z)X(z)$. Setting $T(z)=c\\,z^{-n_d}$ is then PR. In practice it is almost impossible to make every term exactly zero, so many constructions try to drive the sum as close to zero as they can, which means the terms cancel one another through their phase.
 
 <a id="qmf"></a>
 ### 1.2 The QMF derivation and the WebRTC two-band implementation
@@ -227,21 +227,21 @@ Two bands are the $M=2$ case of §1.1. With $M=2$, $W=e^{-j\pi}=-1$, so only one
 $$
 \begin{aligned}
 T(z)
-&=\frac{1}{2}\Big(F_0(z)\,H_0(z)+F_1(z)\,H_1(z)\Big),\\[4pt]
+&=\frac{1}{2}\Big(F_0(z)\\,H_0(z)+F_1(z)\\,H_1(z)\Big),\\\\[4pt]
 A_1(z)
-&=\frac{1}{2}\Big(F_0(z)\,H_0(-z)+F_1(z)\,H_1(-z)\Big),\\[4pt]
+&=\frac{1}{2}\Big(F_0(z)\\,H_0(-z)+F_1(z)\\,H_1(-z)\Big),\\\\[4pt]
 \hat X(z)
-&=T(z)\,X(z)+A_1(z)\,X(-z).
+&=T(z)\\,X(z)+A_1(z)\\,X(-z).
 \end{aligned}
 $$
 
 Alias cancellation requires $A_1(z)=0$, that is
 
 $$
-F_0(z)\,H_0(-z)+F_1(z)\,H_1(-z)=0.
+F_0(z)\\,H_0(-z)+F_1(z)\\,H_1(-z)=0.
 $$
 
-Perfect reconstruction also requires $T(z)=c\,z^{-n_d}$ with $c\neq 0$. In frequency that is $T(e^{j\omega})=c\,e^{-j\omega n_d}$: constant magnitude, and phase linear in $\omega$ (linear phase). A flat $|T|$ alone is approximate magnitude reconstruction; the phase may still be nonlinear.
+Perfect reconstruction also requires $T(z)=c\\,z^{-n_d}$ with $c\neq 0$. In frequency that is $T(e^{j\omega})=c\\,e^{-j\omega n_d}$: constant magnitude, and phase linear in $\omega$ (linear phase). A flat $|T|$ alone is approximate magnitude reconstruction; the phase may still be nonlinear.
 
 From this there is a classical perfect-reconstruction solution, the QMF filter bank
 
@@ -260,7 +260,7 @@ $$
 Rearrange:
 
 $$
-y(n)+a\,y(n-1)=a\,x(n)+x(n-1).
+y(n)+a\\,y(n-1)=a\\,x(n)+x(n-1).
 $$
 
 The $z$ transform from rest is
@@ -268,7 +268,7 @@ The $z$ transform from rest is
 $$
 Y(z)\big(1+a z^{-1}\big)=X(z)\big(a+z^{-1}\big)
 \quad\Rightarrow\quad
-G(z)=\frac{a+z^{-1}}{1+a\,z^{-1}}.
+G(z)=\frac{a+z^{-1}}{1+a\\,z^{-1}}.
 $$
 
 On the unit circle $|a+e^{-j\omega}|^2=|1+a e^{-j\omega}|^2=1+2a\cos\omega+a^2$, so $|G(e^{j\omega})|=1$. Also $G(1)=1$. The section changes only phase, not magnitude, and one coefficient is enough to write the filter.
@@ -277,10 +277,10 @@ How an allpass becomes a lowpass and a highpass is not derived here. See Vaidyan
 
 $$
 \begin{aligned}
-\Pi(z)&=G_1(z^2),\\
-Q(z)&=z^{-1}G_2(z^2),\\
+\Pi(z)&=G_1(z^2),\\\\
+Q(z)&=z^{-1}G_2(z^2),\\\\
 H_0(z)&=\frac{1}{2}\big(\Pi(z)+Q(z)\big)
-=\frac{1}{2}\Big(G_1(z^2)+z^{-1}G_2(z^2)\Big),\\
+=\frac{1}{2}\Big(G_1(z^2)+z^{-1}G_2(z^2)\Big),\\\\
 H_1(z)&=\frac{1}{2}\big(\Pi(z)-Q(z)\big)
 =\frac{1}{2}\Big(G_1(z^2)-z^{-1}G_2(z^2)\Big).
 \end{aligned}
@@ -318,14 +318,14 @@ Split the input into even and odd sequences. Filter with the lowpass $H_0 X$ des
 
 $$
 \begin{aligned}
-H_0(z)\,X(z)
+H_0(z)\\,X(z)
 &=\frac{1}{2}\Big(G_1(z^2)+z^{-1}G_2(z^2)\Big)
-\Big(E(z^2)+z^{-1}O(z^2)\Big)\\
+\Big(E(z^2)+z^{-1}O(z^2)\Big)\\\\
 &=\frac{1}{2}\Big[
-G_1(z^2)\,E(z^2)
-+z^{-1}G_1(z^2)\,O(z^2)
-+z^{-1}G_2(z^2)\,E(z^2)
-+z^{-2}G_2(z^2)\,O(z^2)
+G_1(z^2)\\,E(z^2)
++z^{-1}G_1(z^2)\\,O(z^2)
++z^{-1}G_2(z^2)\\,E(z^2)
++z^{-2}G_2(z^2)\\,O(z^2)
 \Big].
 \end{aligned}
 $$
@@ -334,27 +334,27 @@ Separate even powers from odd powers (even time from odd time):
 
 - Even time (no lone $z^{-1}$):
   $\displaystyle
-  \frac{1}{2}\Big(G_1(z^2)\,E(z^2)+z^{-2}G_2(z^2)\,O(z^2)\Big)$.
+  \frac{1}{2}\Big(G_1(z^2)\\,E(z^2)+z^{-2}G_2(z^2)\\,O(z^2)\Big)$.
 - Odd time (exactly one $z^{-1}$):
   $\displaystyle
-  \frac{z^{-1}}{2}\Big(G_1(z^2)\,O(z^2)+G_2(z^2)\,E(z^2)\Big)$.
+  \frac{z^{-1}}{2}\Big(G_1(z^2)\\,O(z^2)+G_2(z^2)\\,E(z^2)\Big)$.
 
 Then downsample, keeping the odd instants $n=2m+1$ of the analysis output:
 
 $$
-Y_0(z)=\frac{1}{2}\big(G_1(z)\,O(z)+G_2(z)\,E(z)\big).
+Y_0(z)=\frac{1}{2}\big(G_1(z)\\,O(z)+G_2(z)\\,E(z)\big).
 $$
 
 The WebRTC implementation first computes $V_1=G_1 O$ and $V_2=G_2 E$, then $Y_0=\frac12(V_1+V_2)$. Expand $H_1 X$ the same way for the $H_1$ already defined. The coefficient at odd time is
 
 $$
-\frac{z^{-1}}{2}\Big(G_1(z^2)\,O(z^2)-G_2(z^2)\,E(z^2)\Big),
+\frac{z^{-1}}{2}\Big(G_1(z^2)\\,O(z^2)-G_2(z^2)\\,E(z^2)\Big),
 $$
 
 and after downsampling
 
 $$
-Y_1(z)=\frac{1}{2}\big(G_1(z)\,O(z)-G_2(z)\,E(z)\big)
+Y_1(z)=\frac{1}{2}\big(G_1(z)\\,O(z)-G_2(z)\\,E(z)\big)
 =\frac{1}{2}(V_1-V_2).
 $$
 
@@ -362,7 +362,7 @@ The matching synthesis uses the same shape as in the first part, $F_0=2H_0$ and 
 
 $$
 \begin{aligned}
-F_0(z)&=G_1(z^2)+z^{-1}G_2(z^2),\\[4pt]
+F_0(z)&=G_1(z^2)+z^{-1}G_2(z^2),\\\\[4pt]
 F_1(z)&=-G_1(z^2)+z^{-1}G_2(z^2).
 \end{aligned}
 $$
@@ -370,7 +370,7 @@ $$
 No processing is applied in the subbands: $S_b=Y_b$. After upsampling the two branches are $Y_0(z^2)$ and $Y_1(z^2)$, and the synthesis output is
 
 $$
-\hat X(z)=F_0(z)\,Y_0(z^2)+F_1(z)\,Y_1(z^2).
+\hat X(z)=F_0(z)\\,Y_0(z^2)+F_1(z)\\,Y_1(z^2).
 $$
 
 Substitute $F_0$ and $F_1$ and collect $G_1(z^2)$ and $z^{-1}G_2(z^2)$:
@@ -387,27 +387,27 @@ Analysis already has $Y_0=\frac12(V_1+V_2)$ and $Y_1=\frac12(V_1-V_2)$, so the h
 
 $$
 \begin{aligned}
-\sigma_+(z)&=Y_0(z)+Y_1(z)=V_1(z)=G_1(z)\,O(z),\\
-\sigma_-(z)&=Y_0(z)-Y_1(z)=V_2(z)=G_2(z)\,E(z).
+\sigma_+(z)&=Y_0(z)+Y_1(z)=V_1(z)=G_1(z)\\,O(z),\\\\
+\sigma_-(z)&=Y_0(z)-Y_1(z)=V_2(z)=G_2(z)\\,E(z).
 \end{aligned}
 $$
 
 Therefore
 
 $$
-\hat X(z)=G_1(z^2)\,\sigma_-(z^2)+z^{-1}G_2(z^2)\,\sigma_+(z^2).
+\hat X(z)=G_1(z^2)\\,\sigma_-(z^2)+z^{-1}G_2(z^2)\\,\sigma_+(z^2).
 $$
 
 The first term contains only even powers of $z$, which is even time. The second term carries a single $z^{-1}$, which is odd time. In the implementation: form $\sigma_+$ and $\sigma_-$ from the low and high bands, then **swap** the two allpass chains — $\sigma_+$ through $G_2$ is written to the odd samples, $\sigma_-$ through $G_1$ is written to the even samples — which matches the expression above. This is the sum-and-difference algorithm WebRTC uses. It is a two-band QMF, simplified by the special structure of these filters.
 
-The analysis/synthesis bank $\{H_0,H_1,F_0,F_1\}$ is now fixed. Distortion and aliasing of the two-band split are
+The analysis/synthesis bank $\\{H_0,H_1,F_0,F_1\\}$ is now fixed. Distortion and aliasing of the two-band split are
 
 $$
 \begin{aligned}
 T(z)
-&=\frac{1}{2}\Big(F_0(z)\,H_0(z)+F_1(z)\,H_1(z)\Big),\\[4pt]
+&=\frac{1}{2}\Big(F_0(z)\\,H_0(z)+F_1(z)\\,H_1(z)\Big),\\\\[4pt]
 A_1(z)
-&=\frac{1}{2}\Big(F_0(z)\,H_0(-z)+F_1(z)\,H_1(-z)\Big).
+&=\frac{1}{2}\Big(F_0(z)\\,H_0(-z)+F_1(z)\\,H_1(-z)\Big).
 \end{aligned}
 $$
 
@@ -437,13 +437,13 @@ Rounded into `float32`, the values match the floating-point literals in the sour
 $$
 \begin{aligned}
 a^{(1)} &= (0.0979309082,\ 0.5643005371,\ 0.8737335205)
-&&\text{(branch $G_1$)},\\
+&&\text{(branch $G_1$)},\\\\
 a^{(2)} &= (0.3255157471,\ 0.7486267090,\ 0.9614562988)
 &&\text{(branch $G_2$)}.
 \end{aligned}
 $$
 
-With these coefficients, at $f_s=32\,\mathrm{kHz}$, the plots of $|H_b|$, $|F_b|$, $|T|$, and $|A_1|$ show a split near 8 kHz at about $-3.01\,\mathrm{dB}$. In the passband $|F_b|=2|H_b|$. At DC, $H_0\approx 1$ and $H_1\approx 0$; at Nyquist it is the other way around. $|T|$ sits on 0 dB, and $|A_1|$ is about $10^{-13}$.
+With these coefficients, at $f_s=32\\,\mathrm{kHz}$, the plots of $|H_b|$, $|F_b|$, $|T|$, and $|A_1|$ show a split near 8 kHz at about $-3.01\\,\mathrm{dB}$. In the passband $|F_b|=2|H_b|$. At DC, $H_0\approx 1$ and $H_1\approx 0$; at Nyquist it is the other way around. $|T|$ sits on 0 dB, and $|A_1|$ is about $10^{-13}$.
 
 ![Analysis filters and synthesis filters](images/qmf_fig_filters.png)
 
@@ -460,7 +460,7 @@ The hand calculation keeps a single allpass section. The recursion is the same a
 
 $$
 \begin{aligned}
-a^{(1)} &= \tfrac12 &&\text{(branch $G_1$, odd samples)},\\
+a^{(1)} &= \tfrac12 &&\text{(branch $G_1$, odd samples)},\\\\
 a^{(2)} &= \tfrac14 &&\text{(branch $G_2$, even samples)}.
 \end{aligned}
 $$
@@ -468,7 +468,7 @@ $$
 All state starts at 0. Four input samples:
 
 $$
-x(n): 1,\;1,\;1,\;1 \qquad n=0,1,2,3.
+x(n): 1,\\;1,\\;1,\\;1 \qquad n=0,1,2,3.
 $$
 
 The recursion is $y(n)=x(n-1)+a\big(x(n)-y(n-1)\big)$, and missing history is 0.
@@ -477,17 +477,17 @@ The recursion is $y(n)=x(n-1)+a\big(x(n)-y(n-1)\big)$, and missing history is 0.
 
 $$
 \begin{aligned}
-f_1(0)&=0+\tfrac12(1-0)=\tfrac12,\\
-f_1(1)&=1+\tfrac12\big(1-\tfrac12\big)=\tfrac54,\\[4pt]
-f_2(0)&=\tfrac14,\\
+f_1(0)&=0+\tfrac12(1-0)=\tfrac12,\\\\
+f_1(1)&=1+\tfrac12\big(1-\tfrac12\big)=\tfrac54,\\\\[4pt]
+f_2(0)&=\tfrac14,\\\\
 f_2(1)&=1+\tfrac14\big(1-\tfrac14\big)=\tfrac{19}{16}.
 \end{aligned}
 $$
 
 $$
 \begin{aligned}
-\mathrm{low}&=\tfrac12(f_1+f_2)=\big(\tfrac38,\;\tfrac{39}{32}\big),\\
-\mathrm{high}&=\tfrac12(f_1-f_2)=\big(\tfrac18,\;\tfrac{1}{32}\big).
+\mathrm{low}&=\tfrac12(f_1+f_2)=\big(\tfrac38,\\;\tfrac{39}{32}\big),\\\\
+\mathrm{high}&=\tfrac12(f_1-f_2)=\big(\tfrac18,\\;\tfrac{1}{32}\big).
 \end{aligned}
 $$
 
@@ -495,18 +495,18 @@ $$
 
 $$
 \begin{aligned}
-\mathrm{low}+\mathrm{high}&=f_1=\big(\tfrac12,\;\tfrac54\big)
-&&\text{into $G_2$, written to the odd samples},\\
-\mathrm{low}-\mathrm{high}&=f_2=\big(\tfrac14,\;\tfrac{19}{16}\big)
+\mathrm{low}+\mathrm{high}&=f_1=\big(\tfrac12,\\;\tfrac54\big)
+&&\text{into $G_2$, written to the odd samples},\\\\
+\mathrm{low}-\mathrm{high}&=f_2=\big(\tfrac14,\\;\tfrac{19}{16}\big)
 &&\text{into $G_1$, written to the even samples}.
 \end{aligned}
 $$
 
 $$
 \begin{aligned}
-\hat x(0)&=\tfrac12\cdot\tfrac14=\tfrac18,\\
-\hat x(1)&=\tfrac14\cdot\tfrac12=\tfrac18,\\
-\hat x(2)&=\tfrac14+\tfrac12\big(\tfrac{19}{16}-\tfrac18\big)=\tfrac{25}{32},\\
+\hat x(0)&=\tfrac12\cdot\tfrac14=\tfrac18,\\\\
+\hat x(1)&=\tfrac14\cdot\tfrac12=\tfrac18,\\\\
+\hat x(2)&=\tfrac14+\tfrac12\big(\tfrac{19}{16}-\tfrac18\big)=\tfrac{25}{32},\\\\
 \hat x(3)&=\tfrac12+\tfrac14\big(\tfrac54-\tfrac18\big)=\tfrac{25}{32}.
 \end{aligned}
 $$
@@ -514,7 +514,7 @@ $$
 So
 
 $$
-\hat x(n):\ \tfrac18,\;\tfrac18,\;\tfrac{25}{32},\;\tfrac{25}{32}.
+\hat x(n):\ \tfrac18,\\;\tfrac18,\\;\tfrac{25}{32},\\;\tfrac{25}{32}.
 $$
 
 These four samples are the output of $T(z)=z^{-1}G_1(z^2)G_2(z^2)$ just after startup, while the allpass memory is still filling.
@@ -533,8 +533,8 @@ Repository: https://github.com/liang-nian/webrtc_3a.git (`dev/qmf` branch). The 
 
 $$
 \begin{aligned}
-\mathrm{low\_band}&=\tfrac12(f_1+f_2),\\
-\mathrm{high\_band}&=\tfrac12(f_1-f_2).
+\mathrm{low\\_band}&=\tfrac12(f_1+f_2),\\\\
+\mathrm{high\\_band}&=\tfrac12(f_1-f_2).
 \end{aligned}
 $$
 
@@ -557,16 +557,16 @@ On an idle run, and as long as no sample hits that clip, $T(z)=z^{-1}G_1(z^2)G_2
 <a id="simulation-design"></a>
 ### 3.2 Simulation setup
 
-The sample rate is $f_s=32\,\mathrm{kHz}$, the duration is $1\,\mathrm{s}$, and the amplitude is $0.8$. The frequency rises linearly from $100\,\mathrm{Hz}$ to $15.5\,\mathrm{kHz}$. `sim/qmf/qmf_chirp.cc` frames the signal at 10 ms (320 samples), calls `WebRtcSpl_AnalysisQMF`, sends the subbands back unchanged, then calls `WebRtcSpl_SynthesisQMF`. The six-sample state of analysis and of synthesis is kept across frames. The STFT is drawn by `sim/qmf/plot_chirp_stft.py`.
+The sample rate is $f_s=32\\,\mathrm{kHz}$, the duration is $1\\,\mathrm{s}$, and the amplitude is $0.8$. The frequency rises linearly from $100\\,\mathrm{Hz}$ to $15.5\\,\mathrm{kHz}$. `sim/qmf/qmf_chirp.cc` frames the signal at 10 ms (320 samples), calls `WebRtcSpl_AnalysisQMF`, sends the subbands back unchanged, then calls `WebRtcSpl_SynthesisQMF`. The six-sample state of analysis and of synthesis is kept across frames. The STFT is drawn by `sim/qmf/plot_chirp_stft.py`.
 
 <a id="simulation-results"></a>
 ### 3.3 Simulation results
 
-The figure is the STFT of the input and of the idle-run output. The color scale is $[-80,0]\,\mathrm{dB}$. The sweep ridge of the output follows the input. Near the 8 kHz split no second, aliased ridge appears. $|T|$ sits on 0 dB, so the ridge is as strong as the input.
+The figure is the STFT of the input and of the idle-run output. The color scale is $[-80,0]\\,\mathrm{dB}$. The sweep ridge of the output follows the input. Near the 8 kHz split no second, aliased ridge appears. $|T|$ sits on 0 dB, so the ridge is as strong as the input.
 
 ![Linear-sweep input and output STFT](images/qmf_fig_chirp_stft.png)
 
-Titles and axis labels in the figure are Chinese. The title is QMF 空跑：线性扫频输入 / 输出 STFT, an idle QMF run, input and output STFT of a linear sweep, at $f_s=32\,\mathrm{kHz}$. The upper panel, 输入, is the input. The lower panel, 输出（空跑重建）, is the output of the idle reconstruction. The horizontal axis is 时间 / s, time in seconds, and the vertical axis is 频率 / kHz, frequency in kHz. The color bar is in dB.
+Titles and axis labels in the figure are Chinese. The title is QMF 空跑：线性扫频输入 / 输出 STFT, an idle QMF run, input and output STFT of a linear sweep, at $f_s=32\\,\mathrm{kHz}$. The upper panel, 输入, is the input. The lower panel, 输出（空跑重建）, is the output of the idle reconstruction. The horizontal axis is 时间 / s, time in seconds, and the vertical axis is 频率 / kHz, frequency in kHz. The color bar is in dB.
 
 The reconstruction is very clean.
 
