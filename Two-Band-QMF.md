@@ -2,7 +2,7 @@
 
 [中文](QMF) · [Home](Home)
 
-Previous: [WebRTC 3A](WebRTC-Audio-Pipeline)
+Previous: [WebRTC 3A](WebRTC-Audio-Pipeline) · Next: [Three-Band Split](Three-Band)
 
 ## Contents
 
@@ -16,45 +16,17 @@ Previous: [WebRTC 3A](WebRTC-Audio-Pipeline)
   - [3.3 Simulation results](#simulation-results)
 - [4. Notes](#notes)
 
-Production audio always ends up needing subband processing, and the case that shows up most often is a split into two bands. Two bands have the most nearly perfect filter bank there is, the QMF filter bank. On the WebRTC front-end audio path, the first piece that is interesting to look at is this QMF filter bank.
+Following the [WebRTC 3A](WebRTC-Audio-Pipeline) audio path in the previous section, the first node with a special treatment is subband analysis and synthesis. The WebRTC 3A core runs at 16 kHz, but the input may be 32 kHz or 48 kHz, so the signal is split into two bands or three bands according to the sample rate. This section is the two-band method. The three-band split at 48 kHz is on the [three-band](Three-Band) page.
+
+A subband split comes up often in production, and the usual case is two bands. A two-band split is usually built as a QMF filter bank so that it can be perfectly reconstructed. The two-band split in WebRTC 3A is this design.
 
 The derivations below follow my own simplified reading. They may not be fully rigorous.
 
 **Symbols used throughout**
 
-| Symbol | Meaning |
-|--------|---------|
-| $n,m$ | full-band / subband time index |
-| $k$ | tap index of the impulse convolution; also the FIR tap index |
-| $\ell$ | alias order / index of the sum over roots of unity, $\ell=0,\ldots,M-1$ |
-| $b$ | band index, $b=0,\ldots,M-1$ |
-| $f_s$ | full-band sample rate |
-| $x(n)$, $X(z)$ | full-band input and its $z$ transform |
-| $\hat x(n)$, $\hat X(z)$ | full-band output after the synthesis bands are summed |
-| $M$ | number of bands, also the downsampling / upsampling factor (maximal decimation) |
-| $h_b(n)$, $H_b(z)$ | analysis filter of band $b$ |
-| $f_b(n)$, $F_b(z)$ | synthesis filter of band $b$ (in practice the gain $M$ is often already included) |
-| $u_b(n)$, $U_b(z)$ | full-band signal after analysis filtering and before downsampling |
-| $y_b(m)$, $Y_b(z)$ | band $b$ after downsampling (sample rate $f_s/M$) |
-| $s_b(m)$, $S_b(z)$ | the signal after subband processing; on an idle run $s_b=y_b$ |
-| $\tilde s_b(n)$, $\tilde S_b(z)$ | full-band signal after upsampling (a zero inserted every $M$ samples) |
-| $\hat u_b(n)$ | band $b$ after synthesis filtering and before the sum |
-| $W=e^{-j 2\pi/M}$ | a primitive $M$-th root of unity, $W^M=1$ |
-| $\iota(n)$ | the decimation gate (a roots-of-unity filter) |
-| $\Sigma(n)$ | the geometric sum $\sum_{\ell}(W^{-n})^{\ell}$ in the gate derivation |
-| $\gamma=W^{-n}$ | the common ratio of that geometric sum |
-| $T(z)$ | the distortion function |
-| $A_{\ell}(z)$ | the aliasing function of order $\ell$; for $M=2$ only $A_1(z)$ is written |
-| $c$ | the PR gain, $T(z)=c\\,z^{-n_d}$ |
-| $n_d$ | the pure PR delay, in samples |
-| $a$, $a^{(i)}$ | a first-order allpass coefficient; the cascade coefficients of allpass chain $i$ |
-| $G(z)$, $G_i(z)$ | the first-order allpass, or allpass chain $i$ (the QMF allpass); **not** the alias term $A_{\ell}$ |
-| $\Pi(z)$, $Q(z)$ | the QMF parallel branches, $\Pi=G_1(z^2)$, $Q=z^{-1}G_2(z^2)$ |
-| $E(z)$, $O(z)$ | $z$ transforms of the even / odd subsequences of the input (half rate) |
-| $V_1$, $V_2$ | $G_1 O$ and $G_2 E$ at half rate |
-| $\sigma_+(z)$, $\sigma_-(z)$ | the low/high sum and difference on the synthesis side (half rate) |
-| $z$ | the $z$-transform variable; on the unit circle $z=e^{j\omega}$ |
-| $\omega$ | normalized angular frequency (rad/sample) |
+![Symbol table](images/qmf_fig_symbols.png)
+
+The figure is a table. The columns are 符号 (symbol) and 含义 (meaning). In order, the rows are: $n,m$, full-band / subband time index; $k$, convolution tap, also the FIR tap index; $\ell$, alias order and the index of the sum over roots of unity; $b$, band index; $f_s$, full-band sample rate; $x(n)$, $X(z)$, the full-band input and its $z$ transform; $\hat x(n)$, $\hat X(z)$, the full-band output after the synthesis bands are summed; $M$, the number of bands and the downsampling / upsampling factor; $h_b(n)$, $H_b(z)$, the analysis filter of band $b$; $f_b(n)$, $F_b(z)$, the synthesis filter of band $b$, often already including the gain $M$; $u_b(n)$, $U_b(z)$, the full-band signal after analysis and before downsampling; $y_b(m)$, $Y_b(z)$, band $b$ after downsampling, at sample rate $f_s/M$; $s_b(m)$, $S_b(z)$, the subband signal after processing, equal to $y_b$ on an idle run; $\tilde s_b(n)$, $\tilde S_b(z)$, the full-band signal after inserting $M-1$ zeros; $\hat u_b(n)$, band $b$ after synthesis filtering and before the sum; $W=e^{-j 2\pi/M}$, a primitive $M$-th root of unity; $\iota(n)$, the decimation gate; $\Sigma(n)$, the geometric sum in that gate; $\gamma=W^{-n}$, its common ratio; $T(z)$, the distortion function; $A_\ell(z)$, the aliasing function of order $\ell$, written $A_1(z)$ when $M=2$; $c$, the PR gain in $T(z)=c z^{-n_d}$; $n_d$, the pure PR delay in samples; $a$, $a^{(i)}$, a first-order allpass coefficient, or the cascade of chain $i$; $G(z)$, $G_i(z)$, the allpass, not the alias term $A_\ell$; $\Pi(z)$, $Q(z)$, the parallel branches $\Pi=G_1(z^2)$ and $Q=z^{-1}G_2(z^2)$; $E(z)$, $O(z)$, the even and odd subsequences at half rate; $V_1$, $V_2$, $G_1 O$ and $G_2 E$ at half rate; $\sigma_+(z)$, $\sigma_-(z)$, the low/high sum and difference on the synthesis side; $z$, the $z$-transform variable; $\omega$, normalized angular frequency in rad/sample.
 
 <a id="model"></a>
 ## 1. Signal model
@@ -573,4 +545,4 @@ The reconstruction is very clean.
 <a id="notes"></a>
 ## 4. Notes
 
-A QMF bank is classical, and it fits the aesthetic of an algorithm: simple, and the pieces agree with each other. There is not much left to say about the bank itself. The filter-bank design and the sum-and-difference algorithm in WebRTC are the interesting part, so they are pulled out here. Underneath it is still an ordinary two-band QMF. What it uses is the special structure of these filters. In WebRTC the 3A core runs at 16 kHz, and the two-band split is applied at a 32 kHz sample rate. Each block is 10 ms, so the largest block is set to 320 samples. At 48 kHz a three-band split is required, and the problem becomes much more involved. Where the 3A sits on the whole path is on the [WebRTC 3A](WebRTC-Audio-Pipeline) page.
+A QMF bank is classical, and it fits the aesthetic of an algorithm: simple, and the pieces agree with each other. There is not much left to say about the bank itself. The filter-bank design and the sum-and-difference algorithm in WebRTC are the interesting part, so they are pulled out here. Underneath it is still an ordinary two-band QMF. What it uses is the special structure of these filters. In WebRTC the 3A core runs at 16 kHz, and the two-band split is applied at a 32 kHz sample rate. Each block is 10 ms, so the largest block is set to 320 samples. At 48 kHz a three-band split is required, and the problem becomes much more involved. That split is on the [three-band](Three-Band) page. Where the 3A sits on the whole path is on the [WebRTC 3A](WebRTC-Audio-Pipeline) page.

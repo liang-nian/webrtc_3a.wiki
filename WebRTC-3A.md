@@ -107,7 +107,7 @@ mic PCM
 | **滤波器** | WebRTC `three_band_filter_bank`（分析） | 同组综合 |
 | **名义带** | ≈0–8 / 8–16 / 16–24 kHz | — |
 
-AEC3 / NS 的主计算在分带域；AGC2 在合带后的全带上做。32 kHz 上的两带拆分不走这个三分频，用的是另一篇里的 [QMF](QMF)。
+AEC3 / NS 的主计算在分带域；AGC2 在合带后的全带上做。滤波器组的推导、实例和扫频见 [三分频](三分频)。32 kHz 上的两带拆分不走这个三分频，用的是 [QMF](QMF)。
 
 <a id="ns"></a>
 ### 2.6 NS `NoiseSuppressor`（★）

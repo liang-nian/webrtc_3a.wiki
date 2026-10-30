@@ -109,7 +109,7 @@ mic PCM
 | **Filters** | WebRTC `three_band_filter_bank` (analysis) | the matching synthesis |
 | **Nominal bands** | about 0–8 / 8–16 / 16–24 kHz | — |
 
-The main AEC3 and NS arithmetic runs in the split-band domain. AGC2 runs on the full band after the merge. The two-band split at 32 kHz does not use this three-band bank; it is the [QMF](Two-Band-QMF) in the other page.
+The main AEC3 and NS arithmetic runs in the split-band domain. AGC2 runs on the full band after the merge. The derivation, the worked example, and the sweep for this filter bank are on the [three-band](Three-Band) page. The two-band split at 32 kHz does not use this three-band bank; it is the [QMF](Two-Band-QMF).
 
 <a id="ns"></a>
 ### 2.6 NS `NoiseSuppressor` (★)
